@@ -88,7 +88,7 @@ class EntryList(object):
             return False
 
     def __repr__(self):
-        return '<EntryList ' + self.data.__repr__() + '>'
+        return 'Entry({}, {!r}, {!r}, {})'.format(self.type_id, self.data, self.data_type, self.length)
 
     def encode(self, separator_type_id=0xff):
         """
