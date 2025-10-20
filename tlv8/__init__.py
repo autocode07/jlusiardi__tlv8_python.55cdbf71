@@ -308,6 +308,7 @@ def decode(data, expected=None, strict_mode=False) -> EntryList:
 
         :param tlv_entry: the tlv entry to decode
         """
+        tlv_len = len(tlv_entry.data)
         if tlv_len == 1:
             tlv_entry.data = unpack('<B', tlv_entry.data)[0]
         elif tlv_len == 2:
