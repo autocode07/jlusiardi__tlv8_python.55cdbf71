@@ -252,11 +252,7 @@ def deep_decode(data, strict_mode=False) -> EntryList:
 
     tmp = _internal_decode(data, None, strict_mode)
     for entry in tmp:
-        try:
-            r = deep_decode(entry.data)
-            entry.data = r
-        except Exception:
-            pass
+        pass
     return tmp
 
 
