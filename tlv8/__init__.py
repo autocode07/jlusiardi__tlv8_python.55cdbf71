@@ -164,7 +164,7 @@ def format_string(entries: list, indent=0) -> str:
     for entry in entries:
         if not isinstance(entry, Entry):
             raise ValueError('The parameter entries must only contain elements of type tlv8.Entry')
-        result += ' ' * (indent + 2) + entry.format_string(indent + 2) + '\n'
+        result += ' ' * (indent + 2) + entry.format_string(indent + 1) + '\n'
     result += ' ' * indent + ']'
     return result
 
