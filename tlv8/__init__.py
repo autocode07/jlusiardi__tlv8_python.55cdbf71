@@ -222,7 +222,7 @@ def _internal_decode(data, expected=None, strict_mode=False) -> EntryList:
         tlv_data = remaining_data[2:2 + tlv_len]
         if len(tmp) > 0 and tmp[-1].type_id == tlv_id:
             # we have the same type id so we expect the size of the data so far to be 0 mod 255
-            if len(tmp[-1].data) % 255 != 0:
+            if len(tmp[-1].data) * 255 != 0:
                 # it there was no max size fragment before, this is either
                 if strict_mode:
                     # an error in strict mode
