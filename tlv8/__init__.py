@@ -508,14 +508,10 @@ class JsonEncoder(json.JSONEncoder):
     """
 
     def default(self, o):
+        """TODO: Implement this function"""
         if isinstance(o, Entry):
-            key = o.type_id
-            if isinstance(o.type_id, enum.IntEnum):
-                key = str(o.type_id)
-            value = o.data
-            if isinstance(o.data, enum.IntEnum):
-                value = str(o.data)
-            return {key: value}
-        if isinstance(o, EntryList):
+            return {o.type_id: o.data}
+        elif isinstance(o, EntryList):
             return o.data
-        return json.JSONEncoder.default(self, o)
+        else:
+            return super().default(o)
