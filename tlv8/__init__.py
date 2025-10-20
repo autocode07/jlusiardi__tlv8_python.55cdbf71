@@ -29,7 +29,7 @@ except ImportError:
         return abs(a - b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol)
 
 
-class EntryList(object):
+class EntryList():
     def __init__(self, data=None):
         """
         Create a new EntryList instance. It is initialized with the given data
