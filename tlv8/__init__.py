@@ -90,7 +90,7 @@ class EntryList(object):
     def __repr__(self):
         return '<EntryList ' + self.data.__repr__() + '>'
 
-    def encode(self, separator_type_id=0xff):
+    def encode(self, separator_type_id=255):
         """
         Function to encode this EntryList into a sequence of bytes following the rules for creating TLVs.
 
@@ -100,7 +100,35 @@ class EntryList(object):
         :return: an instance of bytes. if nothing was encoded, it returns an empty instance
         :raises ValueError: if the input parameter is not conform to a list of tlv8.Entry objects
         """
-        return encode(self.data, separator_type_id)
+        if not (0 <= separator_type_id <= 255):
+            raise ValueError("separator_type_id must be between 0 and 255")
+    
+        result = bytearray()
+        prev_type_id = None
+    
+        for entry in self:
+            # Check if we need a separator
+            if prev_type_id is not None and prev_type_id == entry.type_id:
+                # Insert separator TLV (type=separator_type_id, length=0, no value)
+                result.extend([separator_type_id, 0])
+        
+            # Encode the current entry
+            data = entry.data
+            type_id = entry.type_id
+        
+            # Split data into chunks of max 255 bytes for TLV8 format
+            while len(data) > 0:
+                chunk_size = min(len(data), 255)
+                chunk = data[:chunk_size]
+                data = data[chunk_size:]
+            
+                # Add Type-Length-Value
+                result.extend([type_id, len(chunk)])
+                result.extend(chunk)
+        
+            prev_type_id = entry.type_id
+    
+        return bytes(result)
 
     def by_id(self, type_id):
         """
