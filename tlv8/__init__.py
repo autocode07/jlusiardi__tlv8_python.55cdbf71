@@ -363,6 +363,24 @@ class DataType(enum.IntEnum):
 
 
 class Entry:
+
+    def format_string(self, indent=0):
+        """
+        Create a readable recursive string representation of this Entry object.
+
+        :param indent: the indent used for the hierarchical structuring of the output
+        :return: a str object representing this Entry instance
+        """
+        result = '<{i!s}, '.format(i=self.type_id)
+        if self.data_type == DataType.TLV8 or isinstance(self.data, list) or isinstance(self.data, EntryList):
+            result += format_string(self.data, indent)
+        else:
+            result += str(self.data)
+        result += '>,'
+        return result
+
+    def __str__(self):
+        return '<Entry {t}, {d}>'.format(t=self.type_id, d=self.data)
     def __init__(self,
                  type_id: int,
                  data,
@@ -404,9 +422,6 @@ class Entry:
                 return self.data == other.data
         else:
             return False
-
-    def __str__(self):
-        return '<Entry {t}, {d}>'.format(t=self.type_id, d=self.data)
 
     def encode(self, separator_type_id=0xff):
         """
@@ -482,21 +497,6 @@ class Entry:
                     remaining_data = remaining_data[255:]
                     result += pack('<B', self.type_id)
 
-        return result
-
-    def format_string(self, indent=0):
-        """
-        Create a readable recursive string representation of this Entry object.
-
-        :param indent: the indent used for the hierarchical structuring of the output
-        :return: a str object representing this Entry instance
-        """
-        result = '<{i!s}, '.format(i=self.type_id)
-        if self.data_type == DataType.TLV8 or isinstance(self.data, list) or isinstance(self.data, EntryList):
-            result += format_string(self.data, indent)
-        else:
-            result += str(self.data)
-        result += '>,'
         return result
 
 
