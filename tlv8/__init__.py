@@ -180,7 +180,7 @@ def encode(entries: list, separator_type_id=0xff) -> bytes:
     :return: an instance of bytes. if nothing was encoded, it returns an empty instance
     :raises ValueError: if the input parameter is not conform to a list of tlv8.Entry objects
     """
-    if not isinstance(entries, list) and not isinstance(entries, EntryList):
+    if not isinstance(entries, EntryList) and not isinstance(entries, list):
         raise ValueError('The parameter entries must be of type list')
     result = b''
     last_type_id = None
