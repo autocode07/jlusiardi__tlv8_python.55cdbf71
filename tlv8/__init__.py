@@ -484,21 +484,6 @@ class Entry:
 
         return result
 
-    def format_string(self, indent=0):
-        """
-        Create a readable recursive string representation of this Entry object.
-
-        :param indent: the indent used for the hierarchical structuring of the output
-        :return: a str object representing this Entry instance
-        """
-        result = '<{i!s}, '.format(i=self.type_id)
-        if self.data_type == DataType.TLV8 or isinstance(self.data, list) or isinstance(self.data, EntryList):
-            result += format_string(self.data, indent)
-        else:
-            result += str(self.data)
-        result += '>,'
-        return result
-
 
 class JsonEncoder(json.JSONEncoder):
     """
